@@ -1,0 +1,153 @@
+Q1. what do you mean by structure?
+Ans. In C programming, a structure is a user-defined data type that allows you to group different types of variables under one name.
+     It’s useful when you want to store related data of different types together — for example, information about a student like name, roll number, and marks.
+
+   Syntax of Structure
+struct structure_name {
+    data_type member1;
+    data_type member2;
+    data_type member3;
+    // ... more members
+};
+
+   EXAMPLE
+
+  #include <stdio.h>
+
+// defining a structure
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    // creating a structure variable
+    struct Student s1 = {1, "Junaid", 89.5};
+
+    // accessing structure members
+    printf("Roll: %d\n", s1.roll);
+    printf("Name: %s\n", s1.name);
+    printf("Marks: %.2f\n", s1.marks);
+
+    return 0;
+}
+
+
+Q2. what do you mean by an array & pointer array
+Ans. An array is a collection of elements of the same data type stored in contiguous memory locations.
+     It allows you to store and access multiple values using a single variable name.
+
+  EXAMPLE
+
+#include <stdio.h>
+int main() {
+    int marks[5] = {90, 85, 88, 92, 76};
+
+    for (int i = 0; i < 5; i++) {
+        printf("marks[%d] = %d\n", i, marks[i]);
+    }
+    return 0;
+}
+
+OUTPUT
+marks[0] = 90
+marks[1] = 85
+marks[2] = 88
+marks[3] = 92
+marks[4] = 76
+
+
+Pointer array: A pointer array is an array whose elements are pointers.
+               That means each element of the array holds the address of another variable or string.
+
+EXAMPLE
+#include <stdio.h>
+int main() {
+    int a = 10, b = 20, c = 30;
+    int *arr[3];   // array of integer pointers
+
+    arr[0] = &a;
+    arr[1] = &b;
+    arr[2] = &c;
+
+    for (int i = 0; i < 3; i++) {
+        printf("Value at arr[%d] = %d\n", i, *arr[i]);
+    }
+    return 0;
+}
+
+OUTPUT
+Value at arr[0] = 10
+Value at arr[1] = 20
+Value at arr[2] = 30
+
+Q3. compare two structures variables by using the comparison operator( not equal & equal)
+Ans. In C, you cannot directly compare two structure variables using comparison operators like == or !=.
+     That’s because structures can contain different types of data, and C doesn’t know how to compare all of them at once.
+
+     However, you can compare their individual members manually or use functions like memcmp() from <string.h> for memory-level comparison.
+
+🔹 Method 1: Compare Members Individually
+
+#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    struct Student s1 = {1, "Junaid", 89.5};
+    struct Student s2 = {1, "Junaid", 89.5};
+
+    if (s1.roll == s2.roll && strcmp(s1.name, s2.name) == 0 && s1.marks == s2.marks)
+        printf("Both structures are equal\n");
+    else
+        printf("Structures are not equal\n");
+
+    return 0;
+}
+
+✅ Output:
+Both structures are equal
+
+
+Q4. Perform an arithmetric operation on structures.
+Ans. In C, you cannot perform arithmetic operations directly on structure variables (like s1 + s2 or s1 - s2).
+     But you can perform arithmetic operations on their individual members — especially if those members are numeric types such as int or float.
+
+🔹 Example: Arithmetic Operation on Structure Members
+
+#include <stdio.h>
+
+struct Complex {
+    float real;
+    float imag;
+};
+
+int main() {
+    struct Complex c1 = {5.5, 3.2};
+    struct Complex c2 = {2.5, 1.8};
+    struct Complex result;
+
+    // Performing arithmetic operations on structure members
+    result.real = c1.real + c2.real;
+    result.imag = c1.imag + c2.imag;
+
+    printf("Sum of Complex Numbers = %.2f + %.2fi\n", result.real, result.imag);
+
+    // Subtraction
+    result.real = c1.real - c2.real;
+    result.imag = c1.imag - c2.imag;
+
+    printf("Difference of Complex Numbers = %.2f + %.2fi\n", result.real, result.imag);
+
+    return 0;
+}
+
+ ✅ Output:
+Sum of Complex Numbers = 8.00 + 5.00i
+Difference of Complex Numbers = 3.00 + 1.40i
